@@ -1,8 +1,9 @@
-from rp2 import PIO, StateMachine, asm_pio
-from machine import Pin
-import time
+
+
 
 class PulseWidth:
+    from rp2 import PIO, StateMachine, asm_pio
+    from machine import Pin
     counter=0
     @asm_pio()
     def pulse_capture():
@@ -20,24 +21,16 @@ class PulseWidth:
         wrap()
         
     def __init__(self,pulsePin):
-        self.sm = StateMachine(PulseWidth.counter,PulseWidth.pulse_capture,freq=1_000_000, in_base=pulsePin, jmp_pin=pulsePin)
+        self.sm = PulseWidth.StateMachine(PulseWidth.counter,PulseWidth.pulse_capture,freq=1_000_000, in_base=pulsePin, jmp_pin=pulsePin)
         self.sm.active(1)
         PulseWidth.counter += 1
         
     def pulse_width(self):
         return self.sm.get() *2
-        
-sensor1=PulseWidth(13)
-sensor2=PulseWidth(12)
-
-while True:
-    print("ready")
-
-    width = sensor1.pulse_width()
-    print("PulseWidth1:", width)
     
-    width = sensor2.pulse_width()
-    print("PulseWidth2:", width)
-   
-    time.sleep(.5)
+    def frequency(self):
+        t = self.sm.get()*2
+        #return frequency
+        
+
     
