@@ -28,9 +28,6 @@ class PulseWidth:
     def pulse_width(self):
         return self.sm.get() *2
     
-    def frequency(self):
-        t = self.sm.get()*2
-        #return frequency
-        
+
 
     
