@@ -7,7 +7,7 @@ class PulseWidth:
     counter=0
     @asm_pio()
     def pulse_capture():
-        wrap_target()
+        #wrap_target()
         mov(x, invert(null)) #move the full monty-32bits to the x register
         wait(1, pin, 0)      #wait for shutter sensor to see light
         label("timer")
@@ -18,7 +18,7 @@ class PulseWidth:
         label("timerstop")      
         mov(isr, invert(x))      
         push()    
-        wrap()
+        #wrap()
         
     def __init__(self,pulsePin):
         self.sm = PulseWidth.StateMachine(PulseWidth.counter,PulseWidth.pulse_capture,freq=1_000_000, in_base=pulsePin, jmp_pin=pulsePin)
@@ -26,10 +26,14 @@ class PulseWidth:
         PulseWidth.counter += 1
         
     def pulse_width(self):
-        if self.sm.rx_fifo > 0:
+        if self.sm.rx_fifo() > 0:
             return self.sm.get() *2
         else:
             return 0
+    
+
+
+    
     
 
 
