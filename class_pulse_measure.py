@@ -26,7 +26,10 @@ class PulseWidth:
         PulseWidth.counter += 1
         
     def pulse_width(self):
-        return self.sm.get() *2
+        if self.sm.rx_fifo > 0:
+            return self.sm.get() *2
+        else:
+            return 0
     
 
 
